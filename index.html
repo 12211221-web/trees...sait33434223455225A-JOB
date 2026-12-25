@@ -121,7 +121,7 @@
 
     <script>
         // ВПИШИ СВОЙ ПАРОЛЬ ВНУТРИ КАВЫЧЕК:
-        const correctPassword = "710122";
+        const correctPassword = "12345";
 
         // Загадываем случайную правильную дверь (0, 1 или 2)
         const winningDoor = Math.floor(Math.random() * 3);
@@ -189,9 +189,12 @@
             }
         }
 
-      if (index === winningDoor) {
-    window.location.href = "message.html";
-}
+        function handleDoorClick(index) {
+            if (index === winningDoor) {
+                // ПРАВИЛЬНАЯ ДВЕРЬ:
+                document.getElementById("doors-screen").style.display = "none";
+                document.getElementById("win-screen").style.display = "block";
+
                 // Когда сделаешь следующий сайт, просто раскомментируй строку ниже и впиши его адрес:
                 // window.location.href = "https://твоя-ссылка";
             } else {
