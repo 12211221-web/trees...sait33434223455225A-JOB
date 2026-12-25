@@ -107,7 +107,7 @@
         <h2>Введите пароль</h2>
         <input type="text" id="password-input" placeholder="Пароль" autocomplete="off" onkeypress="if(event.key === 'Enter') checkPassword()">
         <button onclick="checkPassword()">Войти</button>
-        <div class="error" id="error-msg">Неверноый пароль</div>
+        <div class="error" id="error-msg">Неверный пароль</div>
     </div>
 
     <!-- ЭТАП 2: Три двери без текста и номеров -->
@@ -121,7 +121,7 @@
 
     <script>
         // ВПИШИ СВОЙ ПАРОЛЬ ВНУТРИ КАВЫЧЕК:
-        const correctPassword = "710122";
+        const correctPassword = "12345";
 
         // Загадываем случайную правильную дверь (0, 1 или 2)
         const winningDoor = Math.floor(Math.random() * 3);
@@ -190,9 +190,10 @@
         }
 
         function handleDoorClick(index) {
-           if (index === winningDoor) {
-    window.location.href = "message.html";
-}
+            if (index === winningDoor) {
+                // ПРАВИЛЬНАЯ ДВЕРЬ:
+                document.getElementById("doors-screen").style.display = "none";
+                document.getElementById("win-screen").style.display = "block";
 
                 // Когда сделаешь следующий сайт, просто раскомментируй строку ниже и впиши его адрес:
                 // window.location.href = "https://твоя-ссылка";
