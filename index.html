@@ -3,42 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Запрещаем поисковикам индексировать этот сайт -->
     <meta name="robots" content="noindex, nofollow">
-    <title>Закрытая страница</title>
+    <title>Доступ ограничен</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
+            background-color: #0d0d0d;
+            color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
         }
-        .container {
-            background-color: #1e1e1e;
-            padding: 30px 40px;
+        .box {
+            background-color: #1a1a1a;
+            padding: 35px;
             border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
-            max-width: 600px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.7);
             text-align: center;
+            width: 300px;
         }
-        h1 {
-            color: #4caf50;
+        h2 {
             margin-top: 0;
+            font-size: 20px;
+            color: #e0e0e0;
         }
-        p {
-            line-height: 1.6;
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: #262626;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box;
+            text-align: center;
+            outline: none;
+        }
+        input:focus {
+            border-color: #4caf50;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4caf50;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: #ff5252;
+            font-size: 14px;
+            margin-top: 12px;
+            display: none;
+        }
+        /* Скрытый блок, который откроется после ввода пароля */
+        #secret-content {
+            display: none;
+            max-width: 600px;
+            width: auto;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Добро пожаловать!</h1>
-        <p>Это приватный сайт. Попасть сюда можно только по прямой ссылке.</p>
-        <p>Напиши мне, что здесь должно быть (текст, картинки, кнопки или музыка), и я обновлю этот код.</p>
+
+    <!-- Окно входа -->
+    <div class="box" id="login-box">
+        <h2>Введите пароль</h2>
+        <input type="password" id="password-input" placeholder="••••••" onkeypress="if(event.key === 'Enter') checkPassword()">
+        <button onclick="checkPassword()">Войти</button>
+        <div class="error" id="error-msg">Неверный пароль</div>
     </div>
+
+    <!-- Секретный контент (появится после правильного пароля) -->
+    <div class="box" id="secret-content">
+        <h2>Доступ разрешен!</h2>
+        <p>Ты внутри. Здесь можно разместить любой секретный текст, ссылки или файлы.</p>
+    </div>
+
+    <script>
+        function checkPassword() {
+            // 1. ЗДЕСЬ УКАЖИ СВОЙ ПАРОЛЬ (внутри кавычек)
+            const correctPassword = "72345"; 
+
+            const entered = document.getElementById("password-input").value;
+            const errorMsg = document.getElementById("error-msg");
+
+            if (entered === correctPassword) {
+                // ВАРИАНТ А: Открыть скрытый текст на этой же странице
+                document.getElementById("login-box").style.display = "none";
+                document.getElementById("secret-content").style.display = "block";
+
+                // ВАРИАНТ Б: Перекинуть на другой сайт
+                // Если хочешь перенаправление, удали две строчки выше и убери "//" перед строчкой ниже:
+                // window.location.href = "https://google.com";
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+    </script>
+
 </body>
 </html>
