@@ -190,11 +190,9 @@
         }
 
         function handleDoorClick(index) {
-            if (index === winningDoor) {
-                // ПРАВИЛЬНАЯ ДВЕРЬ:
-                document.getElementById("doors-screen").style.display = "none";
-                document.getElementById("win-screen").style.display = "block";
-
+           if (index === winningDoor) {
+    window.location.href = "message.html";
+}
                 // Когда сделаешь следующий сайт, просто раскомментируй строку ниже и впиши его адрес:
                 // window.location.href = "https://твоя-ссылка";
             } else {
