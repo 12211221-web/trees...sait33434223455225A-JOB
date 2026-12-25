@@ -106,8 +106,8 @@
     <div class="box" id="login-box">
         <h2>Введите пароль</h2>
         <input type="text" id="password-input" placeholder="Пароль" autocomplete="off" onkeypress="if(event.key === 'Enter') checkPassword()">
-        <button onclick="checkPassword()">Войти</button>
-        <div class="error" id="error-msg">Неверный пароль</div>
+        <button onclick="checkPassword()">Войти.</button>
+        <div class="error" id="error-msg">Неверный пароль.</div>
     </div>
 
     <!-- ЭТАП 2: Три двери без текста и номеров -->
@@ -189,7 +189,7 @@
             }
         }
 
-        function handleDoorClick(index) {
+            function handleDoorClick(index) {
             if (index === winningDoor) {
                 // ПРАВИЛЬНАЯ ДВЕРЬ:
                 document.getElementById("doors-screen").style.display = "none";
