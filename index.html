@@ -13,9 +13,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            transition: background-color 0.4s ease;
+            user-select: none;
         }
+        /* Окно пароля (светлый простой стиль) */
         .box {
             background-color: #ffffff;
             padding: 30px;
@@ -62,15 +65,44 @@
             margin-top: 10px;
             display: none;
         }
-        #secret-content {
+
+        /* Экран с дверями (полная тишина, без текста) */
+        #doors-screen {
             display: none;
-            max-width: 500px;
-            width: auto;
+            gap: 45px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        .door-wrapper {
+            cursor: pointer;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+        .door-wrapper:hover {
+            transform: scale(1.05);
+            filter: brightness(1.12);
+        }
+        .door-wrapper:active {
+            transform: scale(0.98);
+        }
+
+        /* Финальный экран после угаданной двери */
+        #win-screen {
+            display: none;
+            background-color: #1f1f1f;
+            color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            text-align: center;
+            max-width: 450px;
         }
     </style>
 </head>
 <body>
 
+    <!-- ЭТАП 1: Ввод пароля -->
     <div class="box" id="login-box">
         <h2>Введите пароль</h2>
         <input type="text" id="password-input" placeholder="Пароль" autocomplete="off" onkeypress="if(event.key === 'Enter') checkPassword()">
@@ -78,30 +110,103 @@
         <div class="error" id="error-msg">Неверный пароль</div>
     </div>
 
-    <div class="box" id="secret-content">
-        <h2>Доступ открыт</h2>
-        <p>Здесь будет твой контент после ввода пароля.</p>
+    <!-- ЭТАП 2: Три двери без текста и номеров -->
+    <div id="doors-screen"></div>
+
+    <!-- ЭТАП 3: Победа (пока заглушка для будущего сайта) -->
+    <div id="win-screen">
+        <h2 style="margin-bottom: 10px;">Ты прошёл.</h2>
+        <p style="color: #aaaaaa; margin: 0;">Следующий этап скоро появится здесь.</p>
     </div>
 
     <script>
-        function checkPassword() {
-            const correctPassword = "710122"; 
+        // ВПИШИ СВОЙ ПАРОЛЬ ВНУТРИ КАВЫЧЕК:
+        const correctPassword = "710122";
 
+        // Загадываем случайную правильную дверь (0, 1 или 2)
+        const winningDoor = Math.floor(Math.random() * 3);
+
+        function checkPassword() {
             const entered = document.getElementById("password-input").value;
             const errorMsg = document.getElementById("error-msg");
 
             if (entered === correctPassword) {
+                // Прячем пароль, затемняем фон для атмосферы и показываем двери
                 document.getElementById("login-box").style.display = "none";
-                document.getElementById("secret-content").style.display = "block";
-                // Если нужен переход на другой сайт, удали две строчки выше и раскомментируй строку ниже:
-                // window.location.href = "https://google.com";
+                document.body.style.backgroundColor = "#121212";
+                document.title = "...";
+                
+                const doorsContainer = document.getElementById("doors-screen");
+                doorsContainer.style.display = "flex";
+                renderDoors();
             } else {
                 errorMsg.style.display = "block";
+            }
+        }
+
+        function renderDoors() {
+            const container = document.getElementById("doors-screen");
+            container.innerHTML = "";
+
+            const doorSVG = `
+            <svg width="160" height="280" viewBox="0 0 160 280" xmlns="http://w3.org">
+                <defs>
+                    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#4e2e18"/>
+                        <stop offset="50%" stop-color="#6b3e21"/>
+                        <stop offset="100%" stop-color="#3d2210"/>
+                    </linearGradient>
+                    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3b200e"/>
+                        <stop offset="100%" stop-color="#5c341a"/>
+                    </linearGradient>
+                    <radialGradient id="knob" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#fff099"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#7a5c12"/>
+                    </radialGradient>
+                    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.7"/>
+                    </filter>
+                </defs>
+                <rect x="4" y="4" width="152" height="276" rx="4" fill="#261509" filter="url(#shadow)"/>
+                <rect x="12" y="12" width="136" height="268" fill="url(#wood)" stroke="#2b170a" stroke-width="2"/>
+                <rect x="28" y="28" width="104" height="95" rx="2" fill="url(#panel)" stroke="#2e180a" stroke-width="3"/>
+                <rect x="33" y="33" width="94" height="85" fill="none" stroke="#7d4a28" stroke-width="1"/>
+                <rect x="28" y="145" width="104" height="110" rx="2" fill="url(#panel)" stroke="#2e180a" stroke-width="3"/>
+                <rect x="33" y="150" width="94" height="100" fill="none" stroke="#7d4a28" stroke-width="1"/>
+                <rect x="125" y="138" width="10" height="22" rx="3" fill="#b89428" stroke="#3a2805" stroke-width="1"/>
+                <circle cx="130" cy="151" r="2" fill="#1a1102"/>
+                <circle cx="130" cy="143" r="6" fill="url(#knob)" stroke="#3a2805" stroke-width="1"/>
+            </svg>`;
+
+            for (let i = 0; i < 3; i++) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "door-wrapper";
+                wrapper.innerHTML = doorSVG;
+                wrapper.onclick = () => handleDoorClick(i);
+                container.appendChild(wrapper);
+            }
+        }
+
+        function handleDoorClick(index) {
+            if (index === winningDoor) {
+                // ПРАВИЛЬНАЯ ДВЕРЬ:
+                document.getElementById("doors-screen").style.display = "none";
+                document.getElementById("win-screen").style.display = "block";
+
+                // Когда сделаешь следующий сайт, просто раскомментируй строку ниже и впиши его адрес:
+                // window.location.href = "https://твоя-ссылка";
+            } else {
+                // НЕПРАВИЛЬНАЯ ДВЕРЬ: закрываем или стираем вкладку
+                window.open('', '_self', '');
+                window.close();
+                setTimeout(() => {
+                    window.location.replace("about:blank");
+                }, 50);
             }
         }
     </script>
 
 </body>
 </html>
-
-
